@@ -26,11 +26,52 @@ This section shows you the prerequisites you need for testing Sendbird Desk for 
 
 ### Try the sample app using your data 
 
-If you would like to customize the sample app for your usage, you can replace the default sample app ID with your ID - which you can obtain by [creating your Sendbird application from the dashboard](https://sendbird.com/docs/chat/v3/ios/getting-started/install-chat-sdk#2-step-1-create-a-sendbird-application-from-your-dashboard).
+Create or select a test application in the [Sendbird Dashboard](https://dashboard.sendbird.com). In [AppDelegate.swift](QuickStart/AppDelegate.swift), replace `<#YOUR_APP_ID#>` with your test App ID in double quotes.
 
 > Note: After creating the Sendbird application, please be sure to contact [sales](https://get.sendbird.com/talk-to-sales.html) to enable the **Desk** menu onto the dashboard. Currently, Sendbird Desk is available only for **free-trial** or **Enterprise** plans.
 
-Following the previous instructions will allow you to experience the sample app with your data from the Sendbird application.
+## Configure guest login
+
+The Desk sample signs in with a user ID and nickname without sending an access token. Enable guest login for the Desk test application you configured above.
+
+**Guest login is off by default for new Sendbird applications.** Enable it only for a test application when signing in without a token. Never enable it in production for this sample.
+
+| Setting | Default | For sign-in without a token |
+| --- | --- | --- |
+| Access token permission | Deny login | Read & Write |
+
+Use a test user ID that has never been issued an access or session token. Users who have been issued a token still need one to sign in.
+
+### Option 1. Use the Sendbird CLI
+
+Use a verified Sendbird account and [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later. CLI 0.7.0 requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
+
+```sh
+npm install -g @sendbird/cli@latest
+sendbird login
+sendbird org list
+sendbird app list
+```
+
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` below with your organization ID and the same test App ID you used in the sample. Check both IDs before running any command. If an AI assistant is helping, it should explain which settings it needs to change and ask for your approval first.
+
+To preview the change, replace `--yes` with `--dry-run`.
+
+```sh
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+```
+
+### Option 2. Use the Sendbird Dashboard
+
+Select your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com) and go to **Settings > Application > Security**. Under **Access token permission**, select **Read & Write** and click **Save**.
+
+### After testing
+
+Restore the previous access token permission. To return to the default, select **Deny login** and click **Save**, or run this command for the same test application.
+
+```sh
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
+```
 
 <br />
 
