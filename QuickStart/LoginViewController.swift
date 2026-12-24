@@ -15,6 +15,18 @@ class LoginViewController: UIViewController {
     @IBOutlet var accessTokenTextField: UITextField!
     @IBOutlet var nicknameTextField: UITextField!
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // On a small screen, the keyboard covers the login button. Return or a tap outside the fields hides it.
+        [userIdTextField, accessTokenTextField, nicknameTextField].forEach { $0?.delegate = self }
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard)))
+    }
+
+    @objc private func dismissKeyboard() {
+        view.endEditing(true)
+    }
+
     @IBAction func login(_ sender: Any) {
         // user ID validation check
         guard let userId = userIdTextField.text?.collapsed else {
@@ -62,4 +74,11 @@ class LoginViewController: UIViewController {
     }
     
     @IBAction func unwindToLogin(segue: UIStoryboardSegue) { }
+}
+
+extension LoginViewController: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
 }
