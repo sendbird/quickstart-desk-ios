@@ -319,8 +319,32 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Njd-bS-Hwk">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Box">
                                 <rect key="frame" x="32" y="304.66666666666669" width="326" height="56"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                        <rect key="frame" x="16" y="16" width="294" height="24"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
+                                    </textField>
+                                </subviews>
+                                <color key="backgroundColor" red="0.94117647058823528" green="0.94117647058823528" blue="0.94117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="Tkn-Ac-Fld" secondAttribute="trailing" constant="16" id="Tkn-02-Cst"/>
+                                    <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="Tkn-Ac-Box" secondAttribute="top" constant="16" id="Tkn-03-Cst"/>
+                                    <constraint firstAttribute="bottom" secondItem="Tkn-Ac-Fld" secondAttribute="bottom" constant="16" id="Tkn-04-Cst"/>
+                                    <constraint firstItem="Tkn-Ac-Fld" firstAttribute="leading" secondItem="Tkn-Ac-Box" secondAttribute="leading" constant="16" id="Tkn-05-Cst"/>
+                                    <constraint firstAttribute="height" constant="56" id="Tkn-06-Cst"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="4"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Njd-bS-Hwk">
+                                <rect key="frame" x="32" y="376.66666666666669" width="326" height="56"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="b36-N0-6CW">
                                         <rect key="frame" x="16" y="16" width="294" height="24"/>
@@ -344,7 +368,7 @@
                                 </userDefinedRuntimeAttributes>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zQz-K2-NPj">
-                                <rect key="frame" x="32" y="392.66666666666669" width="326" height="48"/>
+                                <rect key="frame" x="32" y="464.66666666666669" width="326" height="48"/>
                                 <color key="backgroundColor" red="0.38431372549019605" green="0.062745098039215685" blue="0.80000000000000004" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="48" id="SGF-Hc-ApU"/>
@@ -378,11 +402,15 @@
                             <constraint firstItem="zfN-Ek-7vQ" firstAttribute="centerX" secondItem="GU3-aJ-arZ" secondAttribute="centerX" id="bsJ-jw-uzD"/>
                             <constraint firstItem="3VL-2M-wjh" firstAttribute="leading" secondItem="GU3-aJ-arZ" secondAttribute="leading" constant="32" id="hDz-aG-rca"/>
                             <constraint firstItem="GU3-aJ-arZ" firstAttribute="trailing" secondItem="Njd-bS-Hwk" secondAttribute="trailing" constant="32" id="oX7-zV-fZL"/>
-                            <constraint firstItem="Njd-bS-Hwk" firstAttribute="top" secondItem="3VL-2M-wjh" secondAttribute="bottom" constant="16" id="szf-dM-xun"/>
+                            <constraint firstItem="Njd-bS-Hwk" firstAttribute="top" secondItem="Tkn-Ac-Box" secondAttribute="bottom" constant="16" id="szf-dM-xun"/>
+                            <constraint firstItem="Tkn-Ac-Box" firstAttribute="top" secondItem="3VL-2M-wjh" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Box" firstAttribute="leading" secondItem="3VL-2M-wjh" secondAttribute="leading" id="Tkn-Ld-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Box" firstAttribute="trailing" secondItem="3VL-2M-wjh" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="8vc-Tw-6Pl"/>
                     <connections>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="nicknameTextField" destination="b36-N0-6CW" id="o8O-OV-aNz"/>
                         <outlet property="userIdTextField" destination="bYL-s5-AOD" id="n4F-7F-LOr"/>
                         <segue destination="ZGi-HQ-Lj7" kind="presentation" identifier="authenticate" modalPresentationStyle="fullScreen" id="A4t-Z1-5Dl"/>

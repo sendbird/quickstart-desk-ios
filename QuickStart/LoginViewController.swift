@@ -12,6 +12,7 @@ import SendbirdUIKit
 class LoginViewController: UIViewController {
 
     @IBOutlet var userIdTextField: UITextField!
+    @IBOutlet var accessTokenTextField: UITextField!
     @IBOutlet var nicknameTextField: UITextField!
 
     @IBAction func login(_ sender: Any) {
@@ -26,16 +27,37 @@ class LoginViewController: UIViewController {
             return
         }
         
+        // The sample passes the access token to the SDKs and does not store it. In production, get the token from
+        // your own server, which issues it with the Platform API. Never put a Platform API token in the app.
+        let token = accessTokenTextField.text?.collapsed
+    
         SBUGlobals.currentUser = SBUUser(userId: userId, nickname: nickname)
+        SBUGlobals.accessToken = token
         SendbirdUI.connect { user, error in
-            guard let user = user, error == nil else { return }
+            guard let user = user, error == nil else {
+                self.showLoginError(error)
+                return
+            }
             
             // MARK: Authenticate
-            SBDSKMain.authenticate(withUserId: user.userId, accessToken: nil) { error in
-                guard error == nil else { return }
+            SBDSKMain.authenticate(withUserId: user.userId, accessToken: token) { error in
+                guard error == nil else {
+                    self.showLoginError(error)
+                    return
+                }
+    
+                self.accessTokenTextField.text = nil
                 
                 self.performSegue(withIdentifier: "authenticate", sender: nil)
             }
+        }
+    }
+    
+    private func showLoginError(_ error: Error?) {
+        DispatchQueue.main.async {
+            let alert = UIAlertController(title: "Login failed", message: error?.localizedDescription, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            self.present(alert, animated: true)
         }
     }
     
